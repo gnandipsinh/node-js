@@ -1,19 +1,21 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>login</title>
+    <title>Dashboard</title>
+
 </head>
 <body>
-    
-    <h1>this is login page</h1>
+    <div class="card">
+        <h1>Welcome, <%= user.name %>!</h1>
 
-    <a href="/">home</a>
+        <p>Email: <%= user.email %></p>
 
-    <br>
+        <p>Google ID: <%= user.googleId %></p>
 
-    <a href="/auth/google/login">continue with google</a>
-
+        <a href="/logout">Logout</a>
+    </div>
 </body>
 </html>

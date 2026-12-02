@@ -4,22 +4,14 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>homepage</title>
+    <title>OAuth Home</title>
+
 </head>
 <body>
-
-    <h1>this is home page</h1>
-
-
-  
-
- <% if (user) { %>
-        <a href="/profile">Go to Profile Page</a>
-    <% } else { %>
-        <a href="/auth/login">Go to Login</a>
-    <% } %>
-
-        
-    
+    <div class="card">
+        <h1>Welcome to OAuth App</h1>
+        <p>Login securely using your Google account.</p>
+        <a href="/auth/login">Get Started</a>
+    </div>
 </body>
 </html>
