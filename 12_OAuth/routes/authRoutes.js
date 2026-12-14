@@ -3,7 +3,7 @@ import passport from "passport";
 
 const router = express.Router();
 
-// Login Page
+
 router.get("/login", (req, res) => {
   res.render("login");
 });
@@ -25,5 +25,15 @@ router.get(
     res.redirect("/dashboard");
   },
 );
+
+router.get("/logout", (req, res, next) => {
+  req.logout((err) => {
+    if (err) {
+      next(new HttpError(err.message, 500));
+    }
+  });
+
+  res.redirect("/")
+});
 
 export default router;

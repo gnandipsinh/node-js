@@ -1,4 +1,4 @@
-<<<<<<< HEAD
+
 import HttpError from "../middleware/HttpError.js";
 
 import Student from "../model/Student.js";
@@ -47,7 +47,7 @@ const getAllStudentData = async (req, res, next) => {
 };
 
 const getStudentById = async (req, res, next) => {
-=======
+
 import httpError from "../middleware/httpError.js";
 import Student from "../model/StudentData.js";
 

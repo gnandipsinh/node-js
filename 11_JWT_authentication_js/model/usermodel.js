@@ -1,4 +1,3 @@
-
 import mongoose from "mongoose";
 import bcrypt from "bcrypt";
 import jwt from "jsonwebtoken";
@@ -38,7 +37,7 @@ const userSchema = new mongoose.Schema(
       },
     ],
   },
-  { timestamps: true }
+  { timestamps: true },
 );
 
 userSchema.pre("save", async function () {
@@ -70,11 +69,9 @@ userSchema.methods.generateAuthToken = async function () {
     throw new Error("JWT_SECRET is missing in .env");
   }
 
-  const token = jwt.sign(
-    { _id: this._id.toString() },
-    process.env.JWT_SECRET,
-    { expiresIn: "9d" }
-  );
+  const token = jwt.sign({ _id: this._id.toString() }, process.env.JWT_SECRET, {
+    expiresIn: "9d",
+  });
 
   this.tokens.push({ token });
   await this.save();

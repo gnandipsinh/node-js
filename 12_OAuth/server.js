@@ -48,9 +48,9 @@ app.get("/", (req, res) => {
 
 
 app.get("/dashboard", checkAuth, (req, res) => {
-  res.render("dashboard", {
-    user: req.user,
-  });
+    res.render("profile", {
+        user: req.user
+    });
 });
 
 
