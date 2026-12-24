@@ -28,24 +28,97 @@ const registerUser = async (req, res, next) => {
   }
 };
 
-const getAllUser = async (req, res, next) => {
-  try {
-    const users = await userModel.find({});
 
-    if (users.length === 0) {
-      return next(new httpError("no user list found", 404));
+  const getById = async(req,res,next)=>{
+
+        try {
+
+            const {id} = req.params;
+
+            const ById = await User.findById(id)
+
+            if(!ById){
+
+                return next (new httpError("id not found",404))
+
+            }
+
+            res.status(201).json({message:"id found ",success:true,ById})
+            
+        } catch (error) {
+            return next(new httpError(error.message))
+        }
+
     }
 
-    res.status(200).json({
+    const UpdateUser = async(req,res,next)=>{
+
+        try {
+
+            const {id} = req.params
+
+            const UserUpdate = await User.findByIdAndUpdate(id);
+
+            if(!UserUpdate){
+
+      return next(new httpError("user not found with this id", 404));
+            }
+
+            const update = Object.keys(req.body);
+
+            const allowFields = ["name","email"];
+
+            const isValidUpdates = update.every((u)=>{
+                return allowFields.includes((u))
+            })
+
+            if(!isValidUpdates){
+                return next(new httpError("only allowed field can be update", 400))
+            }
+
+            update.forEach((u)=>
+            UserUpdate[u] = req.body[u])
+
+            await UserUpdate.save();
+
+             res.status(200).json({
       success: true,
-      message: "user list fetched",
-      total: users.length,
-      users,
+      message: "user updated successfully",
+      UserRegister,
     });
-  } catch (error) {
-    next(new httpError(error.message, 500));
-  }
-};
+            
+        } catch (error) {
+               return next(new httpError(error.message, 500));
+ 
+        }
+
+    }
+
+    const deleteUser = async(req,res,next)=>{
+
+        try {
+
+            const {id}  = req.params;
+
+            const UserDelete = await User.findByIdAndDelete(id);
+
+            if(!UserDelete){
+
+                return next(new httpError("only allowed field can be update", 400))
+
+            }
+
+             res
+      .status(200)
+      .json({ success: true, message: "user data deleted successfully" });
+            
+        } catch (error) {
+           return next(new httpError(error.message, 500));
+
+        }
+
+    }
 
 
-export default { registerUser,getAllUser};
+
+export default { registerUser,getAllUser,UpdateUser,deleteUser};
